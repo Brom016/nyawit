@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami — PT. NYAWIT NIH ORANG</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Contact Grid ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-top: 52px;
+    }
+
+    /* ── Form Wrap ── */
+    .form-wrap {
+      background: var(--ivory);
+      border: 1px solid rgba(27,58,45,.08);
+      border-radius: var(--r-xl);
+      padding: 44px;
+      box-shadow: var(--sh-md);
+    }
+
+    /* ── Info Cards ── */
+    .info-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .info-card {
+      background: var(--ivory);
+      border: 1px solid rgba(27,58,45,.08);
+      border-radius: var(--r-md);
+      padding: 24px 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      box-shadow: var(--sh-sm);
+      transition: box-shadow .22s, transform .22s;
+    }
+    .info-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-sm);
+      background: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-icon svg { width: 20px; height: 20px; }
+
+    .info-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--sage);
+      margin-bottom: 5px;
+    }
+    .info-val  { font-size: 14.5px; color: var(--bark);   line-height: 1.6; font-weight: 500; }
+    .info-sub  { font-size: 12.5px; color: var(--bark-lt); margin-top: 2px; }
+
+    /* ── Submit Button ── */
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--terracotta);
+      color: var(--ivory);
+      border: none;
+      border-radius: var(--r-sm);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--f-b);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(155,69,34,.28);
+      transition: all .22s ease;
+    }
+    .submit-btn:hover {
+      background: var(--terra-lt);
+      box-shadow: 0 8px 24px rgba(155,69,34,.38);
+      transform: translateY(-2px);
+    }
+
+    /* ── Feedback Boxes ── */
+    .ok-box {
+      display: none;
+      background: var(--mint);
+      border: 1.5px solid var(--sage);
+      border-radius: var(--r-sm);
+      padding: 16px 22px;
+      color: var(--pine);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 18px;
+      text-align: center;
+      animation: fadeUp .35s ease;
+    }
+    .ok-box.show { display: block; }
+
+    .er-box {
+      display: none;
+      background: var(--terra-pale);
+      border: 1.5px solid #D4936A;
+      border-radius: var(--r-sm);
+      padding: 16px 22px;
+      color: var(--terracotta);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 18px;
+      text-align: center;
+      animation: fadeUp .35s ease;
+    }
+    .er-box.show { display: block; }
+
+    /* ── Map Placeholder ── */
+    .map-ph {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      height: 170px;
+      background: linear-gradient(135deg, #C8D8CF 0%, #9EB9A8 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pine);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .map-ph::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,  rgba(27,58,45,.06) 0, rgba(27,58,45,.06) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(27,58,45,.06) 0, rgba(27,58,45,.06) 1px, transparent 1px, transparent 40px);
+    }
+    .map-pulse {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(155,69,34,.2);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px  rgba(155,69,34,.2); }
+      50%       { box-shadow: 0 0 0 14px rgba(155,69,34,.04); }
+    }
+  </style>
+</head>
+<body class="page-entry">
+
+  <!-- ════════ NAVBAR ════════ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="home.html">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-5 3.5-5 9c0 2.8 2.2 5 5 5s5-2.2 5-5c0-5.5-5-9-5-9z"/><path d="M5.5 8C3.3 9.5 3 13 3 13s3.5 1 6-1c1.5-1 2.3-2.8 1.5-4.5C9.5 6.5 7.5 7 5.5 8z"/><path d="M18.5 8c2.2 1.5 2.5 5 2.5 5s-3.5 1-6-1c-1.5-1-2.3-2.8-1.5-4.5C14.5 6.5 16.5 7 18.5 8z"/><rect x="11" y="15" width="2" height="8" rx="1"/><rect x="8" y="20" width="8" height="2.5" rx="1.25"/></svg>
+        </div>
+        <div>
+          <div class="logo-name">PT. NYAWIT NIH ORANG</div>
+          <div class="logo-sub">Agro-Industri Kelapa Sawit</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="home.html">Beranda</a>
+        <a class="nav-link" href="profile.html">Profil</a>
+        <a class="nav-link" href="profile.html">Produk</a>
+        <a class="nav-link active" href="contact.html">Kontak</a>
+        <a class="nav-logout" href="index.html">Keluar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════ PAGE HERO ════════ -->
+  <div class="page-hero" style="background:linear-gradient(135deg, #2A1A0E 0%, #5C3A1E 100%)">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="home.html">Beranda</a> &rsaquo; <span>Hubungi Kami</span>
+      </div>
+      <h1 class="display light" style="margin-bottom:14px">Hubungi Kami</h1>
+      <p style="color:rgba(245,240,232,.65);font-size:16px;max-width:520px;line-height:1.7">
+        Kami senang mendengar dari Anda. Kirimkan pertanyaan atau usulan kemitraan melalui formulir berikut.
+      </p>
+    </div>
+  </div>
+
+  <!-- ════════ CONTACT BODY ════════ -->
+  <section class="section" style="background:var(--cream)">
+    <div class="inner">
+      <div class="contact-grid">
+
+        <!-- Form -->
+        <div class="form-wrap">
+          <span class="label label-t">Kirim Pesan</span>
+          <h2 class="h2" style="margin-bottom:8px">Ada yang Ingin Ditanyakan?</h2>
+          <p class="body-md" style="margin-bottom:32px">
+            Isi formulir ini dan tim kami akan merespons dalam 1×24 jam kerja.
+          </p>
+
+          <div class="fg">
+            <label class="fl">Nama Lengkap</label>
+            <input class="fi" type="text" id="cName" placeholder="Masukkan nama lengkap Anda">
+          </div>
+          <div class="fg">
+            <label class="fl">Alamat Email</label>
+            <input class="fi" type="email" id="cEmail" placeholder="email@anda.com">
+          </div>
+          <div class="fg">
+            <label class="fl">Subjek</label>
+            <input class="fi" type="text" id="cSubject" placeholder="Perihal pesan Anda">
+          </div>
+          <div class="fg">
+            <label class="fl">Pesan</label>
+            <textarea class="fi textarea" id="cMessage" placeholder="Tuliskan pesan atau pertanyaan Anda..."></textarea>
+          </div>
+
+          <button class="submit-btn" id="submitBtn">Kirim Pesan</button>
+          <div class="ok-box" id="okBox">Pesan berhasil dikirim. Terima kasih! Tim kami akan segera merespons.</div>
+          <div class="er-box" id="erBox">Harap lengkapi semua kolom yang diperlukan sebelum mengirim.</div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2D5E46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-lbl">Alamat Kantor</div>
+              <div class="info-val">Jl. Industri Sawit No. 88, Kecamatan Marpoyan Damai</div>
+              <div class="info-sub">Pekanbaru, Riau 28291, Indonesia</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2D5E46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-lbl">Email</div>
+              <div class="info-val">info@nyawit.co.id</div>
+              <div class="info-sub">Respons dalam 1×24 jam kerja</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2D5E46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.94 5.94l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-lbl">Telepon</div>
+              <div class="info-val">+62 761 123 4567</div>
+              <div class="info-sub">Senin – Jumat, 08.00 – 17.00 WIB</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2D5E46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-lbl">Jam Operasional</div>
+              <div class="info-val">Senin – Jumat: 08.00 – 17.00 WIB</div>
+              <div class="info-sub">Sabtu: 08.00 – 13.00 WIB</div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="map-ph">
+            <div class="map-pulse"></div>
+            <span style="position:relative;z-index:1">Peta Lokasi — Pekanbaru, Riau</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="home.html" style="margin-bottom:14px;display:flex">
+          <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2s-5 3.5-5 9c0 2.8 2.2 5 5 5s5-2.2 5-5c0-5.5-5-9-5-9z"/><path d="M5.5 8C3.3 9.5 3 13 3 13s3.5 1 6-1c1.5-1 2.3-2.8 1.5-4.5C9.5 6.5 7.5 7 5.5 8z"/><path d="M18.5 8c2.2 1.5 2.5 5 2.5 5s-3.5 1-6-1c-1.5-1-2.3-2.8-1.5-4.5C14.5 6.5 16.5 7 18.5 8z"/><rect x="11" y="15" width="2" height="8" rx="1"/><rect x="8" y="20" width="8" height="2.5" rx="1.25"/></svg></div>
+          <div><div class="ft-logo-name">PT. NYAWIT NIH ORANG</div><div class="ft-logo-sub">Agro-Industri Kelapa Sawit</div></div>
+        </a>
+        <p class="ft-about">Perusahaan perkebunan dan pengolahan kelapa sawit terpercaya dengan standar internasional.</p>
+      </div>
+      <div>
+        <div class="ft-title">Navigasi</div>
+        <a class="ft-link" href="home.html">Beranda</a>
+        <a class="ft-link" href="profile.html">Profil Perusahaan</a>
+        <a class="ft-link" href="profile.html">Produk Kami</a>
+        <a class="ft-link" href="contact.html">Hubungi Kami</a>
+      </div>
+      <div>
+        <div class="ft-title">Kontak</div>
+        <span class="ft-link">Jl. Industri Sawit No. 88</span>
+        <span class="ft-link">Pekanbaru, Riau 28291</span>
+        <span class="ft-link" style="margin-top:6px">info@nyawit.co.id</span>
+        <span class="ft-link">+62 761 123 4567</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 PT. Nyawit Nih Orang. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat dengan bangga di Indonesia</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('submitBtn');
+    const ok  = document.getElementById('okBox');
+    const er  = document.getElementById('erBox');
+
+    btn.addEventListener('click', () => {
+      const name  = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg   = document.getElementById('cMessage').value.trim();
+      ok.classList.remove('show');
+      er.classList.remove('show');
+
+      if (!name || !email || !msg) {
+        er.classList.add('show');
+        setTimeout(() => er.classList.remove('show'), 4000);
+        return;
+      }
+
+      ok.classList.add('show');
+      document.getElementById('cName').value    = '';
+      document.getElementById('cEmail').value   = '';
+      document.getElementById('cSubject').value = '';
+      document.getElementById('cMessage').value = '';
+      setTimeout(() => ok.classList.remove('show'), 5500);
+    });
+  </script>
+
+</body>
+</html>
